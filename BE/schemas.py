@@ -1,31 +1,31 @@
 from pydantic import BaseModel
-from datetime import datetime
 from typing import Optional
+from datetime import datetime
 
 class VehicleBase(BaseModel):
     license_plate: str
-    brand: Optional[str] = None
-    model: Optional[str] = None
-    color: Optional[str] = None
 
 class VehicleCreate(VehicleBase):
-    pass
+    brand: Optional[str]
+    model: Optional[str]
+    color: Optional[str]
 
-class Vehicle(VehicleBase):
+class Vehicle(VehicleCreate):
     id: int
     class Config:
         orm_mode = True
 
-class ObservationBase(BaseModel):
+class ObservationCreate(BaseModel):
+    license_plate: str
     timestamp: datetime
     latitude: float
     longitude: float
 
-class ObservationCreate(ObservationBase):
-    license_plate: str  # потрібен для створення запису + авто
-
-class Observation(ObservationBase):
+class Observation(BaseModel):
     id: int
+    timestamp: datetime
+    latitude: float
+    longitude: float
     vehicle: Vehicle
     class Config:
         orm_mode = True

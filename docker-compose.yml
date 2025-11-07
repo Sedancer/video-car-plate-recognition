@@ -15,7 +15,7 @@ services:
       - "5432:5432"
 
   api:
-    build: ./backend
+    build: ./BE
     container_name: cars_api
     restart: always
     depends_on:
@@ -23,10 +23,19 @@ services:
     environment:
       - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
     volumes:
-      - ./backend:/app
+      - ./BE:/app
     ports:
       - "8000:8000"
     command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+  
+  lpr:
+    build:
+      context: ./LPR
+    depends_on:
+      - api
+    volumes:
+      - ./LPR/samples:/app/sample
+      - ./LPR/results:/app/results
 
 volumes:
   db_data:

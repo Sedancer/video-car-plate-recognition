@@ -12,7 +12,7 @@ class Vehicle(Base):
     model = Column(String)
     color = Column(String)
 
-    observations = relationship("Observation", back_populates="vehicle")
+    observations = relationship("Observation", back_populates="vehicle", lazy="selectin")
 
 
 class Observation(Base):
@@ -23,4 +23,4 @@ class Observation(Base):
     latitude = Column(Float)
     longitude = Column(Float)
 
-    vehicle = relationship("Vehicle", back_populates="observations")
+    vehicle = relationship("Vehicle", back_populates="observations", lazy="selectin")
